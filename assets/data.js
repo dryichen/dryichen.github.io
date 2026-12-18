@@ -1,12 +1,13 @@
 // Content for dryichen.com. Edit here; the page renders from this file.
 // Flags: lead = first author, eq = equal contribution (#), corr = corresponding (*),
+// cofirst = co-first author (shown with my name first; ao = the published author order, used for citations),
 // pre = preprint, abs = meeting abstract, accepted = accepted, not yet out (doi = preprint until it is), story = slug of a /work/<slug>/ page. Topics: heme, sarcoma, immuno, ml, other.
 window.SITE = {
   metrics: { citations: 912, h: 18, i10: 26 },   // fallback only; live numbers come from /data/scholar.json
 
   pubs: [
     { y: 2026, t: "STAG2-cohesin maintains enhancer coherence", j: "bioRxiv", pre: 1, fresh: 1, lead: 1, a: "Chen Y, Xu JJ, Zhan Y, Alija B, Scoca V, Deng R, … Teif VB, Pietras E, Koche R, Viny AD", topic: "heme", doi: "10.64898/2026.12.10.772900", featured: 1 },
-    { y: 2026, t: "Multihit STAG2 mutations define a high-risk subset of MDS and reveal convergent evolutionary targeting of cohesin", j: "Blood Neoplasia", a: "Udoh EB#, Chen Y#, D'Addona M, Stewart E, Deng R, … Visconte V, Maciejewski JP, Viny AD", eq: 1, topic: "heme", doi: "10.1016/j.bneo.2026.100341", featured: 1 },
+    { y: 2026, t: "Multihit STAG2 mutations define a high-risk subset of MDS and reveal convergent evolutionary targeting of cohesin", j: "Blood Neoplasia", a: "Chen Y#, Udoh EB#, D'Addona M, Stewart E, Deng R, … Visconte V, Maciejewski JP, Viny AD", ao: "Udoh EB#, Chen Y#, D'Addona M, Stewart E, Deng R, … Visconte V, Maciejewski JP, Viny AD", eq: 1, cofirst: 1, topic: "heme", doi: "10.1016/j.bneo.2026.100341", featured: 1 },
     { y: 2026, t: "Genetic predictors of clonal contraction and hematologic response in IDH mutant myeloid malignancies", j: "Blood Advances", a: "Song A, Chen Y, Iyer S, Fernando S, Sudunagunta V, … Jurcic J, Chernak B, Viny AD", topic: "heme", doi: "10.1182/bloodadvances.2026021707" },
     { y: 2026, t: "Spatial architecture of the leukemic cell surface defines hypomethylating agent response in acute myeloid leukemia", j: "Blood", note: "ASH 2026 · Oral presentation", a: "Chen Y, Deng R, Eton E, Kim J, Fernando S, Sudunagunta V, Stewart E, Petkov S, Simonetti M, Mason C, Viny A", lead: 1, abs: 1, topic: "heme" },
     { y: 2026, t: "STAG2 loss uncouples enhancer regulation from chromatin architecture", j: "Blood", note: "ASH 2026 · Abstract Achievement Award", a: "Chen Y, Xu J, Zhan Y, Alija B, Scoca V, Stewart E, Sudunagunta V, Deng R, Fernando S, Pantazi J, Koche R, Viny A", lead: 1, abs: 1, topic: "heme" },

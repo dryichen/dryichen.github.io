@@ -19,8 +19,8 @@
     words: ["染色质环", "黏连蛋白与 STAG2", "干细胞命运", "白血病", "肉瘤多组学", "机器学习"],
     citesSoFar: (y, n, last) => `${y} 年：${n} 次引用${last ? "（截至目前）" : ""}`,
     open: "打开", status: { Live: "已上线", Planned: "规划中", "In development": "开发中", "Coming soon": "即将上线" },
-    first: "第一作者", eq: "同等贡献", corr: "通讯作者", pre: "预印本",
-    featBadge: (p) => (p.lead && p.corr ? "第一兼通讯作者" : p.lead ? "第一作者" : p.eq ? "同等贡献作者" : "通讯作者"),
+    first: "第一作者", cofirst: "共同第一作者", eq: "同等贡献", corr: "通讯作者", pre: "预印本",
+    featBadge: (p) => (p.lead && p.corr ? "第一兼通讯作者" : p.lead ? "第一作者" : p.cofirst ? "共同第一作者" : p.eq ? "同等贡献作者" : "通讯作者"),
     inRevision: "修回中", accepted: "已接收", citedBy: (n) => `被引 ${n} 次`, keyPapers: "代表论文", story: "阅读研究故事",
     showFewer: "收起", showAll: (n) => `显示全部 ${n} 篇`, showing: (a, b) => `显示 ${a} / ${b} 篇`,
     none: "没有匹配的结果。", loadingCites: "正在从 Google Scholar 读取引用数…",
@@ -36,8 +36,8 @@
     words: ["chromatin loops", "cohesin & STAG2", "stem cell fate", "leukemia", "sarcoma multi-omics", "machine learning"],
     citesSoFar: (y, n, last) => `${y}: ${n} citations${last ? " so far" : ""}`,
     open: "Open", status: {},
-    first: "First author", eq: "Equal contribution", corr: "Corresponding", pre: "Preprint",
-    featBadge: (p) => (p.lead && p.corr ? "First & corresponding author" : p.lead ? "First author" : p.eq ? "Equal contribution" : "Corresponding author"),
+    first: "First author", cofirst: "Co-first author", eq: "Equal contribution", corr: "Corresponding", pre: "Preprint",
+    featBadge: (p) => (p.lead && p.corr ? "First & corresponding author" : p.lead ? "First author" : p.cofirst ? "Co-first author" : p.eq ? "Equal contribution" : "Corresponding author"),
     inRevision: "In revision", accepted: "Accepted", citedBy: (n) => `Cited by ${n}`, keyPapers: "Key papers", story: "Read the story",
     showFewer: "Show fewer", showAll: (n) => `Show all ${n} publications`, showing: (a, b) => `Showing ${a} of ${b}`,
     none: "Nothing matches that search.", loadingCites: "Loading citation counts from Google Scholar…",
@@ -400,7 +400,7 @@
   const authors = (a) => esc(a).replace(/Chen Y([#*]?)/g, "<b>Chen Y$1</b>");
   const badges = (p) => [
     p.lead && `<span class="badge lead">${T.first}</span>`,
-    p.eq && `<span class="badge">${T.eq}</span>`,
+    p.cofirst ? `<span class="badge lead">${T.cofirst}</span>` : p.eq && `<span class="badge">${T.eq}</span>`,
     p.corr && `<span class="badge">${T.corr}</span>`,
     p.note && `<span class="badge note">${esc(T.note(p.note))}</span>`,
     p.accepted && `<span class="badge lead">${T.accepted}</span>`,
@@ -580,15 +580,15 @@
   // ---------- Cite (formatted citation or BibTeX) ----------
   const authorHead = (a) => a.replace(/[#*]/g, "").split("…")[0].replace(/,?\s*et al\.?\s*$/, "").replace(/[,\s]+$/, "");
   const truncated = (a) => /…|et al/.test(a);
-  const citation = (p) => `${authorHead(p.a)}${truncated(p.a) ? ", et al" : ""}. ${p.t}. ${p.j}${p.abs ? " (abstract)" : ""}. ${p.y}${p.doi ? ". doi:" + p.doi : ""}.`;
+  const citation = (p) => `${authorHead(p.ao || p.a)}${truncated(p.ao || p.a) ? ", et al" : ""}. ${p.t}. ${p.j}${p.abs ? " (abstract)" : ""}. ${p.y}${p.doi ? ". doi:" + p.doi : ""}.`;
   const bibtex = (p) => {
-    const names = authorHead(p.a).split(/,\s*/).filter(Boolean).map((n) => {
+    const names = authorHead(p.ao || p.a).split(/,\s*/).filter(Boolean).map((n) => {
       const m = n.match(/^(.*\S)\s+([A-Z]{1,3})$/);
       return m ? `${m[1]}, ${m[2].split("").join(". ")}.` : n;
     });
     const key = (names[0] || "anon").split(",")[0].toLowerCase().normalize("NFKD").replace(/[^a-z]/g, "") + p.y +
       ((p.t.toLowerCase().match(/[a-z]{5,}/) || ["paper"])[0]);
-    const f = [["title", `{${p.t}}`], ["author", names.join(" and ") + (truncated(p.a) ? " and others" : "")], ["journal", p.j], ["year", p.y]];
+    const f = [["title", `{${p.t}}`], ["author", names.join(" and ") + (truncated(p.ao || p.a) ? " and others" : "")], ["journal", p.j], ["year", p.y]];
     if (p.doi) f.push(["doi", p.doi]);
     if (p.note) f.push(["note", p.note]);
     return `@article{${key},\n` + f.map(([k, v]) => `  ${k} = {${v}}`).join(",\n") + "\n}";
