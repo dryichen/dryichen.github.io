@@ -5,7 +5,9 @@ window.SITE = {
   metrics: { citations: 912, h: 18, i10: 26 },   // fallback only; live numbers come from /data/scholar.json
 
   pubs: [
+    { y: 2026, t: "STAG2-cohesin maintains enhancer coherence", j: "bioRxiv", pre: 1, fresh: 1, lead: 1, a: "Chen Y, Xu JJ, Zhan Y, Alija B, Scoca V, Deng R, … Teif VB, Pietras E, Koche R, Viny AD", topic: "heme", doi: "10.64898/2026.12.10.772900", featured: 1 },
     { y: 2026, t: "Multi-hit STAG2 mutations define a high-risk subset of MDS and reveal convergent evolutionary targeting of cohesin", j: "Blood Neoplasia", accepted: 1, a: "Udoh EB#, Chen Y#, D'Addona M, Stewart E, Deng R, … Visconte V, Maciejewski JP, Viny AD", eq: 1, topic: "heme", doi: "10.64898/2026.09.02.749005", featured: 1 },
+    { y: 2026, t: "Genetic predictors of clonal contraction and hematologic response in IDH mutant myeloid malignancies", j: "medRxiv", pre: 1, a: "Song A, Chen Y, Iyer S, Fernando S, Sudunagunta V, … Jurcic J, Chernak B, Viny AD", topic: "heme", doi: "10.64898/2026.09.03.26361825" },
     { y: 2026, t: "Spatial architecture of the leukemic cell surface defines hypomethylating agent response in acute myeloid leukemia", j: "Blood", note: "ASH 2026 · Oral presentation", a: "Chen Y, Deng R, Eton E, Kim J, Fernando S, Sudunagunta V, Stewart E, Petkov S, Simonetti M, Mason C, Viny A", lead: 1, abs: 1, topic: "heme" },
     { y: 2026, t: "STAG2 loss uncouples enhancer regulation from chromatin architecture", j: "Blood", note: "ASH 2026 · Abstract Achievement Award", a: "Chen Y, Xu J, Zhan Y, Alija B, Scoca V, Stewart E, Sudunagunta V, Deng R, Fernando S, Pantazi J, Koche R, Viny A", lead: 1, abs: 1, topic: "heme" },
     { y: 2026, t: "Altered chromatin accessibility mediated by somatic cohesin mutations amplifies FLI1-Menin output to promote leukemogenesis", j: "bioRxiv", note: "In revision at Nature Communications", story: "fli1", a: "Xu JJ, Scoca V#, Chen Y#, Zhan YA, Fisher A, … Koche R, Viny AD", eq: 1, pre: 1, topic: "heme", doi: "10.1101/2025.04.01.646632", featured: 1 },
@@ -16,7 +18,7 @@ window.SITE = {
     { y: 2025, t: "Clear cell renal carcinoma essentially requires CDKL3 for oncogenesis", j: "PNAS", a: "Ma L, Pang Z, Zhang H, Yang X, Zheng S, Chen Y, … Cao L, Fei T", topic: "other" },
     { y: 2025, t: "Caffeine ameliorates metabolic-associated steatohepatitis by rescuing hepatic Dusp9", j: "Redox Biology", a: "Xin X, Chen C, Xu X, Lv S, Sun Q, An Z, Chen Y, … Feng Q", topic: "other" },
     { y: 2024, t: "Molecular profiling defines three subtypes of synovial sarcoma", j: "Advanced Science", a: "Chen Y*, Su Y, Cao X, Siavelis I, Leo IR, … Li X, de Flon FH", lead: 1, corr: 1, topic: "sarcoma", doi: "10.1002/advs.202404510", story: "synovial-sarcoma", featured: 1 },
-    { y: 2024, t: "Tumor-associated NK cells drive MDSC-mediated tumor immune tolerance through the IL-6/STAT3 axis", j: "Science Translational Medicine", a: "Neo SY, Tong L, Chong J, Liu Y, Jing X, Oliveira MM, Chen Y, … Lundqvist A", topic: "immuno", doi: "10.1126/scitranslmed.adi2952", featured: 1 },
+    { y: 2024, t: "Tumor-associated NK cells drive MDSC-mediated tumor immune tolerance through the IL-6/STAT3 axis", j: "Science Translational Medicine", a: "Neo SY, Tong L, Chong J, Liu Y, Jing X, Oliveira MM, Chen Y, … Lundqvist A", topic: "immuno", doi: "10.1126/scitranslmed.adi2952" },
     { y: 2024, t: "Stag2 loss drives abnormal chromatin remodeling with Fli1 hyperactivity in Npm1c leukemia", j: "Blood", note: "ASH abstract", a: "Xu JJ, Scoca V, Chen Y, Pantazi J, Fernando S, Alija B, Sudunagunta VS, Viny AD", abs: 1, topic: "heme" },
     { y: 2024, t: "Erythroid dysplasia in Stag2 deficient murine models reveals novel erythropoietic function for Stag2 cohesin", j: "Blood", note: "ASH abstract", a: "Sudunagunta VS, Chen Y, Kunes R, Stewart EM, Scoca V, Pantazi J, Yan H, Xu JJ, Mohandas N, Viny AD", abs: 1, topic: "heme" },
     { y: 2025, t: "HNF4α–CDKL3 axis restricts MASLD progression by targeting FoxO1 via non-canonical phosphorylation", j: "Hepatology", a: "Pang Z, Zhang H, Zheng S, Yang X, Liu C, Han Q, Chen Y, … Wang Q", topic: "other" },
@@ -86,9 +88,9 @@ window.SITE = {
 
   // Talks and posters, shown on /talks/. kind: oral | poster | posters | talk. upcoming: the countdown on /talks/ and home.
   talks: [
-    { y: 2026, kind: "oral", upcoming: 1, ev: "68th ASH Annual Meeting & Exposition", evz: "第 68 届美国血液学会（ASH）年会", place: "New Orleans, USA", placez: "美国 新奥尔良",
+    { y: 2026, kind: "oral", ev: "68th ASH Annual Meeting & Exposition", evz: "第 68 届美国血液学会（ASH）年会", place: "New Orleans, USA", placez: "美国 新奥尔良",
       t: "Spatial architecture of the leukemic cell surface defines hypomethylating agent response in acute myeloid leukemia" },
-    { y: 2026, kind: "poster", upcoming: 1, award: "Abstract Achievement Award", awardz: "摘要成就奖", ev: "68th ASH Annual Meeting & Exposition", evz: "第 68 届美国血液学会（ASH）年会", place: "New Orleans, USA", placez: "美国 新奥尔良",
+    { y: 2026, kind: "poster", award: "Abstract Achievement Award", awardz: "摘要成就奖", ev: "68th ASH Annual Meeting & Exposition", evz: "第 68 届美国血液学会（ASH）年会", place: "New Orleans, USA", placez: "美国 新奥尔良",
       t: "STAG2 loss uncouples enhancer regulation from chromatin architecture" },
     { y: 2026, kind: "poster", ev: "Cold Spring Harbor Laboratory Meeting on Epigenetics & Chromatin", evz: "冷泉港实验室 表观遗传与染色质会议", place: "Cold Spring Harbor, USA", placez: "美国 冷泉港",
       t: "STAG2 loss uncouples enhancer regulation from chromatin architecture" },

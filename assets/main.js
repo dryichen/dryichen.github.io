@@ -411,7 +411,7 @@
   const featEl = $("#featured");
   if (featEl) {
     const limit = +featEl.dataset.limit || Infinity;
-    const fresh = (p) => (p.note || p.accepted ? 1 : 0);
+    const fresh = (p) => (p.note || p.accepted || p.fresh ? 1 : 0);
     const feat = pubs.filter((p) => p.featured).sort((a, b) => fresh(b) - fresh(a) || b.y - a.y).slice(0, limit);
     featEl.innerHTML = feat.map((p, i) => `
       <a class="feat reveal${p.story ? " has-story" : ""}" style="--i:${i}" data-t="${esc(normTitle(p.t))}" href="${storyUrl(p) || linkFor(p)}"${p.story ? "" : ' target="_blank" rel="noopener"'}>
